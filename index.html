@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <div class="container">
+    <div class="chatbox">
+        <h2>Chatbot por voz</h2>
+        <button onclick="ouvir()"> Falar Agora</button>
+        <img src="bebe.jpg" alt="microfone" width="300px" style="margin-top: 40px;">
+        </div>
+    <div class="dialogo">
+    <div class="perguntaTexto" id="perguntaTexto"></div>
+    <div class="respostaTexto" id="respostaTexto"></div>
+    </div>
+    </div>
+    <script>
+        const pergunta =["alojamento conjunto",
+        "contato com recém-nascido",
+         "parto normal e parto natural",
+         "quais cuidados",
+         "o que é pré-natal"
+         ];
+        const resposta = ["O alojamento conjunto é a prática em que o recém-nascido saudável permanece no mesmo quarto que a mãe durante todo o período de internação." ,
+        "Não devemos evitar todo tipo de contato. O contato pele a pele com a mãe logo após o nascimento é fundamental para o vínculo, estabilidade térmica e estímulo à amamentação. Por outro lado, o contato excessivo com outras pessoas deve ser limitado no início, pois o recém nascido ainda possui o sistema imunológico imaturo, aumentando o risco de infecções. Ou seja: contato com a mãe é recomendado; contato com muitas pessoas deve ser evitado",
+        "Parto normal é todo parto vaginal, podendo ter intervenções médicas, como a anestesia. O parto natural é um parto vaginal sem intervenções, sem anestesia e conduzido de forma mais fisiológica.",
+        "Na sala de parto, após o bebê ser entregue à mãe,  os principais cuidados da mãe incluem: garantir o contato pele a pele contínuo; manter o bebê aquecido junto ao corpo; iniciar a amamentação na primeira hora de vida, se possível; evitar movimentos bruscos e manter o bebê em posição segura; atentar à respiração e ao conforto do recém nascido enquanto permanece no colo.",
+        "Pré-natal é o acompanhamento regular da gestante pelo médico e enfermeira, para prevenir, identificar e tratar precocemente condições que possam afetar a saúde da mãe ou do bebê. "
+        ];
+        
+        function falar (texto){
+            const discurso = new SpeechSynthesisUtterance(texto);
+            discurso.lang = "pt-BR";
+            discurso.rate = 0.98;
+            window.speechSynthesis.speak(discurso);
+            document.getElementById("respostaTexto").innerText = texto;
+        }
+        function ouvir(){
+            const reconhecer = new webkitSpeechRecognition();
+            reconhecer.lang ="pt-BR";
+            reconhecer.start();
+            reconhecer.onresult = function(event){
+               const textoFalado = event.results [0][0].transcript.toLowerCase();
+               document.getElementById("perguntaTexto").innerText = textoFalado;
+               for(let i=0; i < pergunta.length; i++) {
+                    if (textoFalado.includes (pergunta [i])){
+                        falar(resposta [i]);
+                        return;
+
+                    }
+                }
+                falar("Desculpe, eu não entendi?");
+            };
+           
+
+        }
+    
+    </script>
+</body>
+</html>
